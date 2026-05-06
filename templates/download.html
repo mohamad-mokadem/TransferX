@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download File</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/download.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Download a File</h1>
+
+        <form id="downloadForm" method="POST">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" name="filename" id="filenameInput" placeholder="Enter filename to download" required>
+            </div>
+
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar" id="progressBar"></div>
+                <div id="progressText">0%</div>
+            </div>
+
+            <div id="transferInfo">
+                Transferred: <span id="bytesTransferred">0</span> / <span id="totalBytes">0</span>
+                (<span id="transferRate">0 KB/s</span>)
+            </div>
+
+            <button type="submit" id="downloadButton" class="primary-btn">
+                <i class="fas fa-download"></i> Download
+            </button>
+        </form>
+
+        <div class="files-section">
+            <h2><i class="fas fa-folder-open"></i> Available Files</h2>
+
+            {% if files %}
+            <div class="file-grid">
+                {% for file in files %}
+                <div class="file-item" onclick="selectFile('{{ file.name }}')">
+                    <i class="fas fa-file file-icon"></i>
+                    <div class="file-name">{{ file.name }}</div>
+                    <div class="file-size">{{ file.size }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="no-files">No files available.</p>
+            {% endif %}
+        </div>
+
+        <div class="nav-buttons">
+            <a href="{{ url_for('index2') }}" class="nav-btn">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function selectFile(filename) {
+            document.getElementById('filenameInput').value = filename;
+            // Scroll back to the top of the form
+            document.getElementById('downloadForm').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/download.js') }}"></script>
+</body>
+</html>

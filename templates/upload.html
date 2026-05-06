@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/upload.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="matrix-bg" id="matrixBg"></div>
+
+    <div class="container">
+        <h1>File Upload</h1>
+
+        <div class="messages" id="messages">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <li class="{{ category }}">
+                            <i class="fas fa-{% if category == 'success' %}check-circle{% elif category == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+                            {{ message }}
+                        </li>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <form id="uploadForm" method="post" enctype="multipart/form-data">
+            <div class="file-input-container">
+                <input type="file" id="fileInput" name="file">
+                <label for="fileInput" class="file-input-label">
+                    <i class="fas fa-folder-open file-input-icon"></i>
+                    <span class="file-input-text">Choose a file</span>
+                </label>
+            </div>
+
+
+            <div id="filePreviewContainer" class="file-preview-container" style="display: none;">
+                <div class="file-preview-header">
+                    <span id="filePreviewName"></span>
+                    <button type="button" id="removeFileBtn" class="remove-file-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="preview-content">
+                    <div id="previewThumbnail" class="preview-thumbnail">
+                        <i class="fas fa-file file-icon"></i>
+                    </div>
+                    <div class="file-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Type:</span>
+                            <span id="fileType" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Size:</span>
+                            <span id="fileSize" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Last Modified:</span>
+                            <span id="fileModified" class="detail-value"></span>
+                        </div>
+                    </div>
+                </div>
+                <div id="imagePreview" class="image-preview"></div>
+                <div id="textPreview" class="text-preview"></div>
+            </div>
+
+            <div id="transferInfo" style="display: none;">
+                <p>Transferred: <span id="bytesTransferred">0 Bytes</span> / <span id="totalBytes">0 Bytes</span></p>
+            </div>
+
+            <div class="progress-container" id="progressContainer" style="display: none;">
+                <div class="progress-bar" id="progressBar"></div>
+                <div id="progressText">0%</div>
+            </div>
+
+            <div class="button-container">
+                <button type="submit" id="uploadButton" disabled>
+                    <i class="fas fa-upload"></i> Upload File
+                </button>
+
+            </div>
+        </form>
+
+        <a href="{{ url_for('index2') }}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+    </div>
+
+    <script>
+        // Create matrix background effect
+        document.addEventListener('DOMContentLoaded', function() {
+            const matrixBg = document.getElementById('matrixBg');
+
+            // Create 50 matrix columns with random positions and speeds
+            for (let i = 0; i < 50; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = `${Math.floor(Math.random() * 100)}%`;
+                column.style.animationDuration = `${Math.random() * 20 + 10}s`;
+
+                // Fill column with random characters
+                for (let j = 0; j < 40; j++) {
+                    const char = document.createElement('div');
+                    char.textContent = String.fromCharCode(0x30A0 + Math.random() * 96);
+                    column.appendChild(char);
+                }
+
+                matrixBg.appendChild(column);
+            }
+        });
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.11.0/pptxgen.min.js"></script>
+    <script src="https://unpkg.com/pptxjs/dist/pptx.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+    <script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+</body>
+</html>

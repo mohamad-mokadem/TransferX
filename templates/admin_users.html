@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Users</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_users.css') }}">
+</head>
+<body>
+    <div class="matrix-bg">
+        <!-- Matrix rain columns will be added by JS -->
+    </div>
+
+    <header class="admin-header">
+        <a href="{{ url_for('admin') }}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Admin
+        </a>
+        <h1>User Management</h1>
+    </header>
+
+    <div class="admin-container">
+
+
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.firstname }}</td>
+                    <td>{{ user.lastname }}</td>
+                    <td class="{% if user.role == 'Admin' %}role-admin{% else %}role-user{% endif %}">{{ user.role }}</td>
+                    <td>
+                        <form id="delete-form-{{ user.username }}" action="{{ url_for('admin_delete_user') }}" method="post" style="display: inline;">
+                            <input type="hidden" name="username" value="{{ user.username }}">
+                            <button type="button" class="action-btn delete-btn" onclick="confirmDelete('{{ user.username }}')">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if not users %}
+        <div class="no-users">
+            No users found in the system.
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Create matrix background effect
+        document.addEventListener('DOMContentLoaded', function() {
+            const matrixBg = document.querySelector('.matrix-bg');
+
+            // Create 50 matrix columns
+            for (let i = 0; i < 50; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = `${Math.random() * 100}%`;
+                column.style.animationDuration = `${Math.random() * 5 + 3}s`;
+
+                // Add random characters to each column
+                for (let j = 0; j < 30; j++) {
+                    const char = document.createElement('div');
+                    // Use a mix of numbers and characters for matrix effect
+                    char.textContent = Math.random() > 0.5 ?
+                        String.fromCharCode(Math.floor(Math.random() * 10) + 48) :
+                        String.fromCharCode(Math.floor(Math.random() * 26) + 97);
+                    column.appendChild(char);
+                }
+
+                matrixBg.appendChild(column);
+            }
+        });
+
+
+        function confirmDelete(username) {
+            if (confirm("Are you sure you want to delete user '" + username + "'?\nThis action cannot be undone.")) {
+                document.getElementById('delete-form-' + username).submit();
+            }
+        }
+
+
+    </script>
+</body>
+</html>

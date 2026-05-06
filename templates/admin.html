@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+
+
+    <div class="container">
+        <header class="header">
+            <h1>Admin Panel</h1>
+            <form action="{{ url_for('logout') }}">
+                <button type="submit" class="btn logout-button">Logout</button>
+            </form>
+        </header>
+
+        <div class="admin-content">
+            <!-- Admin Information -->
+            <section class="admin-section">
+                <h2>Admin Information</h2>
+                <div class="admin-profile">
+                    <div class="profile-item">
+                        <label class="profile-label">Username</label>
+                        <span class="profile-value">{{ user.username }}</span>
+                    </div>
+                    <div class="profile-item">
+                        <label class="profile-label">First Name</label>
+                        <span class="profile-value">{{ user.firstname }}</span>
+                    </div>
+                    <div class="profile-item">
+                        <label class="profile-label">Last Name</label>
+                        <span class="profile-value">{{ user.lastname }}</span>
+                    </div>
+                    <div class="profile-item">
+                        <label class="profile-label">Access Level</label>
+                        <span class="profile-value"><span class="admin-badge">Administrator</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="admin-grid">
+                <!-- File Management -->
+                <section class="admin-section">
+                    <h2>File Management</h2>
+                    <p class="section-description">Manage all system files and documents</p>
+                    <a href="{{ url_for('files') }}" class="btn admin-button">View All Files</a>
+                </section>
+
+                <!-- Server Logs -->
+                <section class="admin-section">
+                    <h2>Logs</h2>
+                    <p class="section-description">Monitor server logs</p>
+                    <a href="{{ url_for('view_logs') }}" class="btn admin-button">View Activity Logs</a>
+                </section>
+
+                <!-- User Management -->
+                <section class="admin-section">
+                    <h2>User Management</h2>
+                    <p class="section-description">Manage User Accounts</p>
+                    <a href="{{ url_for('admin_users') }}" class="btn admin-button">View All Users</a>
+                </section>
+
+            </div>
+        </div>
+
+        <footer class="dashboard-footer">
+            <p>System Status: <span class="status-online">Online</span></p>
+            <p>© 2025 Admin Dashboard</p>
+        </footer>
+    </div>
+
+     <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+</body>
+</html>

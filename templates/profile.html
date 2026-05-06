@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>User Profile</h1>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="avatar-container">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                <h2>{{ user.firstname }} {{ user.lastname }}</h2>
+                <div class="role-badge {% if user.role == 1 %}admin{% else %}user{% endif %}">
+                    <i class="fas fa-{% if user.role == 1 %}crown{% else %}user{% endif %}"></i>
+                    {% if user.role == 1 %}Admin{% else %}User{% endif %}
+                </div>
+            </div>
+
+            <div class="profile-details">
+                <div class="detail-item">
+                    <div class="detail-label">
+                        <i class="fas fa-id-badge"></i>
+                        Username
+                    </div>
+                    <div class="detail-value">{{ user.username }}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">
+                        <i class="fas fa-user"></i>
+                        First Name
+                    </div>
+                    <div class="detail-value">{{ user.firstname }}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">
+                        <i class="fas fa-user"></i>
+                        Last Name
+                    </div>
+                    <div class="detail-value">{{ user.lastname }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <a href="{{ url_for('index2') }}" class="back-btn">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+
+            {% if user.role == 1 %}
+            <a href="{{ url_for('admin') }}" class="admin-btn">
+                <i class="fas fa-cogs"></i> Admin Panel
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
